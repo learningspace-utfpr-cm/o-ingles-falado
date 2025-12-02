@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>O Inglês Falado - Aprendizagem Ativa</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --primary-color: #2563eb;
+        --primary-dark: #1e40af;
+        --alternative-color: #ec3b3b;
+        --alternative-dark: #9b1c1c;
+        --secondary-color: #64748b;
+        --background: #f8fafc;
+        --surface: #ffffff;
+        --text-primary: #1e293b;
+        --text-secondary: #475569;
+        --border-color: #e2e8f0;
+        --success: #10b981;
+        --warning: #f59e0b;
+        --danger: #ef4444;
+        --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: var(--background);
+        color: var(--text-primary);
+        line-height: 1.6;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+
+      /* Navegação fluida entre seções */
+      .screen {
+        display: none;
+        animation: fadeIn 0.5s ease-in;
+      }
+
+      .screen.active {
+        display: block;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Tela de Introdução */
+      .intro-screen {
+        text-align: center;
+        max-width: 800px;
+        margin: 60px auto;
+        background: var(--surface);
+        padding: 60px 40px;
+        border-radius: 16px;
+        box-shadow: var(--shadow-lg);
+      }
+
+      .intro-screen h1 {
+        font-size: 2.5rem;
+        color: var(--primary-color);
+        margin-bottom: 20px;
+      }
+
+      .intro-screen .subtitle {
+        font-size: 1.2rem;
+        color: var(--text-secondary);
+        margin-bottom: 40px;
+      }
+
+      .objectives {
+        text-align: left;
+        margin: 40px auto;
+        max-width: 600px;
+      }
+
+      .objectives h2 {
+        font-size: 1.5rem;
+        margin-bottom: 20px;
+        color: var(--text-primary);
+      }
+
+      .objectives ul {
+        list-style: none;
+        padding: 0;
+      }
+
+      .objectives li {
+        padding: 15px;
+        margin: 10px 0;
+        background: var(--background);
+        border-left: 4px solid var(--primary-color);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+      }
+
+      .objectives li::before {
+        color: var(--success);
+        font-weight: bold;
+        font-size: 1.5rem;
+        margin-right: 15px;
+      }
+
+      /* Botões */
+      .btn {
+        padding: 15px 40px;
+        font-size: 1.1rem;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .btn-primary {
+        background: var(--primary-color);
+        color: white;
+        box-shadow: var(--shadow);
+      }
+
+      .btn-primary:hover {
+        background: var(--primary-dark);
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .btn-secondary {
+        background: var(--secondary-color);
+        color: white;
+      }
+
+      .btn-secondary:hover {
+        background: #475569;
+      }
+
+      /* Módulo de Aprendizagem */
+      .learning-module {
+        max-width: 1000px;
+        margin: 40px auto;
+      }
+
+      .module-header {
+        background: linear-gradient(
+          135deg,
+          var(--primary-color),
+          var(--primary-dark)
+        );
+        color: white;
+        padding: 30px;
+        border-radius: 12px 12px 0 0;
+        text-align: center;
+      }
+
+      .module-header h2 {
+        font-size: 2rem;
+        margin-bottom: 10px;
+      }
+
+      .module-header .scenario {
+        font-size: 1.1rem;
+        opacity: 0.9;
+      }
+
+      .module-content {
+        background: var(--surface);
+        padding: 40px;
+        border-radius: 0 0 12px 12px;
+        box-shadow: var(--shadow-lg);
+      }
+
+      /* Player de Vídeo */
+      .video-section {
+        margin-bottom: 40px;
+      }
+
+      .video-section h3 {
+        font-size: 1.3rem;
+        margin-bottom: 15px;
+        color: var(--text-primary);
+      }
+
+      /* Updated video container to support YouTube embeds */
+      .video-container {
+        position: relative;
+        width: 100%;
+        padding-bottom: 56.25%; /* 16:9 aspect ratio */
+        height: 0;
+        overflow: hidden;
+        border-radius: 8px;
+        background: #000;
+      }
+
+      .video-container iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border: none;
+      }
+
+      /* Content hidden until video is watched */
+      .content-locked {
+        opacity: 0.3;
+        pointer-events: none;
+        filter: blur(3px);
+        transition: all 0.5s ease;
+      }
+
+      .content-unlocked {
+        opacity: 1;
+        pointer-events: all;
+        filter: blur(0);
+        transition: all 0.5s ease;
+      }
+
+      .unlock-notice {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 20px;
+        border-radius: 8px;
+        text-align: center;
+        margin-bottom: 30px;
+        font-weight: 600;
+      }
+
+      .unlock-notice.hidden {
+        display: none;
+      }
+
+      /* Aba de Diálogo */
+      .dialogue-section {
+        margin-bottom: 40px;
+      }
+
+      .tab-button {
+        background: var(--background);
+        border: 2px solid var(--border-color);
+        padding: 12px 30px;
+        border-radius: 8px 8px 0 0;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        margin-right: 5px;
+      }
+
+      .tab-button.active {
+        background: var(--primary-color);
+        color: white;
+        border-color: var(--primary-color);
+      }
+
+      .tab-content {
+        display: none;
+        padding: 30px;
+        background: var(--background);
+        border: 2px solid var(--border-color);
+        border-radius: 0 8px 8px 8px;
+        margin-top: -2px;
+      }
+
+      .tab-content.active {
+        display: block;
+      }
+
+      .dialogue-line {
+        padding: 15px;
+        margin: 10px 0;
+        border-radius: 8px;
+        background: var(--surface);
+        border-left: 4px solid var(--primary-color);
+      }
+
+      .dialogue-line strong {
+        color: var(--primary-color);
+        display: block;
+        margin-bottom: 5px;
+      }
+
+      .dialogue-line-alternative {
+        padding: 15px;
+        margin: 10px 0;
+        border-radius: 8px;
+        background: var(--surface);
+        border-left: 4px solid var(--alternative-color);
+      }
+
+      .dialogue-line-alternative strong {
+        color: var(--alternative-color);
+        display: block;
+        margin-bottom: 5px;
+      }
+
+      /* Sistema de Flashcards */
+      .flashcards-section {
+        margin-bottom: 40px;
+      }
+
+      .flashcards-section h3 {
+        font-size: 1.3rem;
+        margin-bottom: 20px;
+        color: var(--text-primary);
+        text-align: center;
+      }
+
+      .flashcard-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .flashcard {
+        width: 100%;
+        max-width: 500px;
+        height: 300px;
+        perspective: 1000px;
+        cursor: pointer;
+      }
+
+      .flashcard-inner {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        transition: transform 0.6s;
+        transform-style: preserve-3d;
+      }
+
+      .flashcard.flipped .flashcard-inner {
+        transform: rotateY(180deg);
+      }
+
+      .flashcard-front,
+      .flashcard-back {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        backface-visibility: hidden;
+        border-radius: 16px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 40px;
+        box-shadow: var(--shadow-lg);
+      }
+
+      .flashcard-front {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+      }
+
+      .flashcard-back {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        color: white;
+        transform: rotateY(180deg);
+      }
+
+      .flashcard-text {
+        font-size: 2rem;
+        font-weight: bold;
+        text-align: center;
+        margin-bottom: 20px;
+      }
+
+      .flashcard-hint {
+        font-size: 0.9rem;
+        opacity: 0.8;
+        text-align: center;
+      }
+
+      /* Autoavaliação */
+      .self-assessment {
+        display: none;
+        margin-top: 20px;
+        text-align: center;
+      }
+
+      .self-assessment.active {
+        display: block;
+      }
+
+      .self-assessment p {
+        margin-bottom: 15px;
+        font-weight: 600;
+      }
+
+      .assessment-buttons {
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .btn-easy {
+        background: var(--success);
+        color: white;
+        padding: 12px 25px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s ease;
+      }
+
+      .btn-medium {
+        background: var(--warning);
+        color: white;
+        padding: 12px 25px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s ease;
+      }
+
+      .btn-hard {
+        background: var(--danger);
+        color: white;
+        padding: 12px 25px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s ease;
+      }
+
+      .btn-easy:hover,
+      .btn-medium:hover,
+      .btn-hard:hover {
+        transform: scale(1.05);
+        box-shadow: var(--shadow);
+      }
+
+      /* Navegação de Cards */
+      .card-navigation {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 20px;
+        max-width: 500px;
+        width: 100%;
+      }
+
+      .nav-btn {
+        background: var(--primary-color);
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s ease;
+      }
+
+      .nav-btn:hover:not(:disabled) {
+        background: var(--primary-dark);
+      }
+
+      .nav-btn:disabled {
+        background: var(--secondary-color);
+        cursor: not-allowed;
+        opacity: 0.5;
+      }
+
+      .card-counter {
+        font-weight: 600;
+        color: var(--text-secondary);
+      }
+
+      /* Ciclo de Feedback */
+      .feedback-cycle {
+        background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+        padding: 25px;
+        border-radius: 12px;
+        text-align: center;
+        font-weight: 600;
+        color: #7c2d12;
+        margin-bottom: 30px;
+      }
+
+      /* Botões de Navegação entre Níveis */
+      .module-navigation {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        margin-top: 30px;
+        flex-wrap: wrap;
+      }
+
+      .module-navigation .btn {
+        flex: 1;
+        min-width: 200px;
+      }
+
+      /* Tela de Conclusão */
+      .conclusion-screen {
+        text-align: center;
+        max-width: 800px;
+        margin: 60px auto;
+        background: var(--surface);
+        padding: 60px 40px;
+        border-radius: 16px;
+        box-shadow: var(--shadow-lg);
+      }
+
+      .conclusion-screen h1 {
+        font-size: 2.5rem;
+        color: var(--primary-color);
+        margin-bottom: 40px;
+      }
+
+      .checklist {
+        text-align: left;
+        margin: 40px auto;
+        max-width: 600px;
+      }
+
+      .checklist-item {
+        padding: 20px;
+        margin: 15px 0;
+        background: var(--background);
+        border-radius: 8px;
+        display: flex;
+        align-items: flex-start;
+        border: 2px solid var(--border-color);
+        transition: all 0.3s ease;
+      }
+
+      .checklist-item:hover {
+        border-color: var(--primary-color);
+        box-shadow: var(--shadow);
+      }
+
+      .checklist-item input[type="checkbox"] {
+        width: 24px;
+        height: 24px;
+        margin-right: 15px;
+        cursor: pointer;
+        accent-color: var(--primary-color);
+      }
+
+      .checklist-item label {
+        cursor: pointer;
+        font-size: 1.1rem;
+      }
+
+      /* Responsividade */
+      @media (max-width: 768px) {
+        .intro-screen,
+        .conclusion-screen {
+          padding: 40px 20px;
+          margin: 20px;
+        }
+
+        .intro-screen h1,
+        .conclusion-screen h1 {
+          font-size: 2rem;
+        }
+
+        .module-content {
+          padding: 20px;
+        }
+
+        /* Removed video placeholder specific style as it's replaced by video-container */
+        .flashcard {
+          height: 250px;
+        }
+
+        .flashcard-text {
+          font-size: 1.5rem;
+        }
+
+        .module-navigation {
+          flex-direction: column;
+        }
+
+        .module-navigation .btn {
+          width: 100%;
+        }
+      }
+
+      /* Progress Bar */
+      .progress-bar {
+        width: 100%;
+        height: 8px;
+        background: var(--border-color);
+        border-radius: 4px;
+        overflow: hidden;
+        margin-bottom: 30px;
+      }
+
+      .progress-fill {
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          var(--primary-color),
+          var(--success)
+        );
+        transition: width 0.5s ease;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Barra de Progresso -->
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressBar" style="width: 0%"></div>
+    </div>
+
+    <div class="container">
+      <!-- TELA DE INTRODUÇÃO -->
+      <div id="introScreen" class="screen active intro-screen">
+        <h1>Aprendendo inglês na prática</h1>
+        <p class="subtitle">Inglês Cotidiano</p>
+
+        <div class="objectives">
+          <h2>Objetivos de Aprendizagem</h2>
+          <ul>
+            <li>
+              Aprender inglês falado na Inglaterra através de situações reais
+            </li>
+            <li>
+              Compreender a importância do inglês regional e suas variações
+            </li>
+            <li>
+              Desenvolver habilidades de autoavaliação e aprendizagem autônoma
+            </li>
+            <li>
+              Identificar gírias, sotaques e expressões do dia a dia britânico
+            </li>
+          </ul>
+        </div>
+
+        <button class="btn btn-primary" onclick="startLearning()">
+          Começar
+        </button>
+      </div>
+
+      <!-- NÍVEL 0: BRITISH COFFEE -->
+      <div id="level0Screen" class="screen learning-module">
+        <div class="module-header">
+          <h2>Nível 0 - British Coffee</h2>
+          <!-- Removed emoji from scenario -->
+          <p class="scenario">Cenário: Cafeteria em Londres</p>
+        </div>
+        <div class="module-content">
+          <!-- Player de Vídeo -->
+          <div class="video-section">
+            <h3>Vídeo da Situação</h3>
+            <div class="video-container">
+              <iframe
+                width="1503"
+                height="747"
+                src="https://www.youtube.com/embed/Ky_Yb8dHA44?start=84&end=133"
+                title="Ordering at a Coffee Shop English Speaking: How to Order Coffee in English Conversation"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+              ></iframe>
+            </div>
+          </div>
+
+          <div class="unlock-notice" id="unlockNotice0">
+            Assista ao vídeo para desbloquear o diálogo e os flashcards
+          </div>
+
+          <!-- Aba de Diálogo -->
+          <div class="dialogue-section content-locked" id="dialogueContent0">
+            <button class="tab-button active" onclick="toggleTab('dialogue0')">
+              Ver Diálogo
+            </button>
+            <div id="dialogue0" class="tab-content">
+              <div class="dialogue-line">
+                <strong>Customer:</strong>
+                Hi mate, you alright?
+              </div>
+              <div class="dialogue-line">
+                <strong>Worker:</strong>
+                Yeah, you alright?
+              </div>
+              <div class="dialogue-line">
+                <strong>Customer:</strong>
+                Yeah, i'm good, thanks.
+              </div>
+              <div class="dialogue-line-alternative">
+                <strong>Other Worker:</strong>
+                Sir, would you like any sugar?
+              </div>
+              <div class="dialogue-line-alternative">
+                <strong>Other Customer:</strong>
+                Uh, i'm okay, but thank you very much. Cheers.
+              </div>
+              <div class="dialogue-line">
+                <strong>Worker:</strong>
+                What can i get for you sir?
+              </div>
+              <div class="dialogue-line">
+                <strong>Customer:</strong>
+                Uh, can i have a latte, please?
+              </div>
+              <div class="dialogue-line">
+                <strong>Worker:</strong>
+                Yep. Would you like to stay here, or take away?
+              </div>
+              <div class="dialogue-line">
+                <strong>Customer:</strong>
+                Um, if i take away can i drink a bit here and then leave?
+              </div>
+              <div class="dialogue-line">
+                <strong>Worker:</strong>
+                Yeah, yeah. Of course.
+              </div>
+              <div class="dialogue-line">
+                <strong>Customer:</strong>
+                Yeah, cool yeah, cheers.
+              </div>
+              <div class="dialogue-line">
+                <strong>Worker:</strong>
+                Anything else?
+              </div>
+              <div class="dialogue-line">
+                <strong>Customer:</strong>
+                No, thank you.
+              </div>
+              <div class="dialogue-line">
+                <strong>Customer:</strong>
+                Actually, could i get that one with oat milk as well? If that's
+                alright?
+              </div>
+              <div class="dialogue-line">
+                <strong>Worker:</strong>
+                So one latte, one oat milk latte?
+              </div>
+              <div class="dialogue-line">
+                <strong>Customer:</strong>
+                Ah sorry, just one oat milk?
+              </div>
+              <div class="dialogue-line">
+                <strong>Worker:</strong>
+                So thats three, sixty.
+              </div>
+              <div class="dialogue-line">
+                <strong>Customer:</strong>
+                Alright. Cool.
+              </div>
+              <div class="dialogue-line">
+                <strong>Worker:</strong>
+                Please take a seat.
+              </div>
+              <div class="dialogue-line">
+                <strong>Customer:</strong>
+                Alright, thank you.
+              </div>
+              <div class="dialogue-line">
+                <strong>Worker:</strong>
+                Thank you.
+              </div>
+            </div>
+          </div>
+
+          <!-- Sistema de Flashcards -->
+          <div
+            class="flashcards-section content-locked"
+            id="flashcardsContent0"
+          >
+            <!-- Removed emojis from heading -->
+            <h3>Vocabulário & Expressões - Carrossel de Flashcards</h3>
+            <p
+              style="
+                text-align: center;
+                color: var(--text-secondary);
+                margin-bottom: 20px;
+              "
+            >
+              Clique no card para ver a tradução e autoavalie seu entendimento
+            </p>
+
+            <div class="flashcard-container">
+              <div class="flashcard" id="flashcard0" onclick="flipCard(0)">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="flashcard-text" id="cardFront0">
+                      You alright?
+                    </div>
+                    <div class="flashcard-hint">Clique para ver a tradução</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="flashcard-text" id="cardBack0">
+                      Tudo bem? (Cumprimento informal muito comum no Reino
+                      Unido)
+                    </div>
+                    <div class="flashcard-hint">Como foi seu entendimento?</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="self-assessment" id="assessment0">
+                <p>Como foi seu entendimento desta expressão?</p>
+                <div class="assessment-buttons">
+                  <!-- Removed emojis from buttons -->
+                  <button class="btn-easy" onclick="assessCard(0, 'easy')">
+                    Fácil
+                  </button>
+                  <button class="btn-medium" onclick="assessCard(0, 'medium')">
+                    Médio
+                  </button>
+                  <button class="btn-hard" onclick="assessCard(0, 'hard')">
+                    Difícil
+                  </button>
+                </div>
+              </div>
+
+              <div class="card-navigation">
+                <button
+                  class="nav-btn"
+                  id="prevBtn0"
+                  onclick="previousCard(0)"
+                  disabled
+                >
+                  ← Anterior
+                </button>
+                <span class="card-counter" id="counter0">1 / 10</span>
+                <button class="nav-btn" id="nextBtn0" onclick="nextCard(0)">
+                  Próximo →
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ciclo de Feedback -->
+          <div class="feedback-cycle">
+            <!-- Removed emoji from feedback message -->
+            Lembre-se: Repita até entender as gírias, sotaques e contexto
+            cultural!
+          </div>
+
+          <!-- Navegação entre Níveis -->
+          <div class="module-navigation">
+            <button
+              class="btn btn-secondary"
+              onclick="goToScreen('introScreen')"
+            >
+              ← Voltar
+            </button>
+            <button
+              class="btn btn-primary"
+              onclick="goToScreen('level1Screen')"
+            >
+              Próximo Nível →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- NÍVEL 1: TRANSPORTE PÚBLICO -->
+      <div id="level1Screen" class="screen learning-module">
+        <div class="module-header">
+          <h2>Nível 1 - Transporte Público</h2>
+          <!-- Removed emoji from scenario -->
+          <p class="scenario">Cenário: Metrô em Londres (The Tube)</p>
+        </div>
+        <div class="module-content">
+          <!-- Player de Vídeo -->
+          <div class="video-section">
+            <h3>Vídeo da Situação</h3>
+            <div class="video-container">
+              <iframe
+                width="1503"
+                height="747"
+                src="https://www.youtube.com/embed/52t241OQ7Ec?start=65&end=90"
+                title="Ordering at a Coffee Shop English Speaking: How to Order Coffee in English Conversation"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen
+              ></iframe>
+            </div>
+          </div>
+
+          <!-- Added unlock notice -->
+          <div class="unlock-notice" id="unlockNotice1">
+            Assista ao vídeo para desbloquear o diálogo e os flashcards
+          </div>
+
+          <!-- Aba de Diálogo -->
+          <div class="dialogue-section content-locked" id="dialogueContent1">
+            <button class="tab-button active" onclick="toggleTab('dialogue1')">
+              Ver Diálogo
+            </button>
+            <div id="dialogue1" class="tab-content">
+              <div class="dialogue-line">
+                <strong>Passenger:</strong>
+                Heading into the tube
+              </div>
+              <div class="dialogue-line">
+                <strong>Passenger:</strong>
+                I'm tapping my card and walking through the barriers
+              </div>
+              <div class="dialogue-line">
+                <strong>Passenger:</strong>
+                The tube has arrived
+              </div>
+              <div class="dialogue-line">
+                <strong>Passenger:</strong>
+                We're getting on
+              </div>
+              <div class="dialogue-line">
+                <strong>Passenger:</strong>
+                Now we're getting off
+              </div>
+              <div class="dialogue-line">
+                <strong>Passenger:</strong>
+                All right just coming out of the tube
+              </div>
+              <div class="dialogue-line">
+                <strong>Passenger:</strong>
+                And going onto the escalator
+              </div>
+              <div class="dialogue-line">
+                <strong>Passenger:</strong>
+                This is an escalator
+              </div>
+              <div class="dialogue-line">
+                <strong>Passenger:</strong>
+                Please hold the handrail
+              </div>
+              <div class="dialogue-line">
+                <strong>Passenger:</strong>
+                This is a handrail
+              </div>
+            </div>
+          </div>
+
+          <!-- Sistema de Flashcards -->
+          <div
+            class="flashcards-section content-locked"
+            id="flashcardsContent1"
+          >
+            <!-- Removed emojis from heading -->
+            <h3>Vocabulário & Expressões - Carrossel de Flashcards</h3>
+            <p
+              style="
+                text-align: center;
+                color: var(--text-secondary);
+                margin-bottom: 20px;
+              "
+            >
+              Clique no card para ver a tradução e autoavalie seu entendimento
+            </p>
+
+            <div class="flashcard-container">
+              <div class="flashcard" id="flashcard1" onclick="flipCard(1)">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <div class="flashcard-text" id="cardFront1">The Tube</div>
+                    <div class="flashcard-hint">Clique para ver a tradução</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="flashcard-text" id="cardBack1">
+                      O Metrô de Londres (Nome popular e mais usado)
+                    </div>
+                    <div class="flashcard-hint">Como foi seu entendimento?</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="self-assessment" id="assessment1">
+                <p>Como foi seu entendimento desta expressão?</p>
+                <div class="assessment-buttons">
+                  <!-- Removed emojis from buttons -->
+                  <button class="btn-easy" onclick="assessCard(1, 'easy')">
+                    Fácil
+                  </button>
+                  <button class="btn-medium" onclick="assessCard(1, 'medium')">
+                    Médio
+                  </button>
+                  <button class="btn-hard" onclick="assessCard(1, 'hard')">
+                    Difícil
+                  </button>
+                </div>
+              </div>
+
+              <div class="card-navigation">
+                <button
+                  class="nav-btn"
+                  id="prevBtn1"
+                  onclick="previousCard(1)"
+                  disabled
+                >
+                  ← Anterior
+                </button>
+                <span class="card-counter" id="counter1">1 / 12</span>
+                <button class="nav-btn" id="nextBtn1" onclick="nextCard(1)">
+                  Próximo →
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ciclo de Feedback -->
+          <div class="feedback-cycle">
+            <!-- Removed emoji from feedback message -->
+            Lembre-se: Repita até entender as gírias, sotaques e contexto
+            cultural!
+          </div>
+
+          <!-- Navegação entre Níveis -->
+          <div class="module-navigation">
+            <button
+              class="btn btn-secondary"
+              onclick="goToScreen('level0Screen')"
+            >
+              ← Nível Anterior
+            </button>
+            <button
+              class="btn btn-primary"
+              onclick="goToScreen('conclusionScreen')"
+            >
+              Concluir →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TELA DE CONCLUSÃO -->
+      <div id="conclusionScreen" class="screen conclusion-screen">
+        <!-- Removed emoji from heading -->
+        <h1>Parabéns!</h1>
+        <p class="subtitle">
+          Você completou os módulos iniciais de inglês cotidiano britânico
+        </p>
+
+        <div class="checklist">
+          <h2 style="text-align: center; margin-bottom: 30px">
+            O que precisa para avançar?
+          </h2>
+
+          <div class="checklist-item">
+            <input type="checkbox" id="check1" />
+            <label for="check1"
+              >Sei usar a plataforma de aprendizagem e navegar entre os
+              módulos</label
+            >
+          </div>
+
+          <div class="checklist-item">
+            <input type="checkbox" id="check2" />
+            <label for="check2"
+              >Compreendo o sistema de flashcards e autoavaliação</label
+            >
+          </div>
+
+          <div class="checklist-item">
+            <input type="checkbox" id="check3" />
+            <label for="check3"
+              >Identifiquei minhas dificuldades (palavras marcadas como
+              "Difícil")</label
+            >
+          </div>
+
+          <div class="checklist-item">
+            <input type="checkbox" id="check4" />
+            <label for="check4"
+              >Entendi o contexto cultural das expressões britânicas</label
+            >
+          </div>
+
+          <div class="checklist-item">
+            <input type="checkbox" id="check5" />
+            <label for="check5"
+              >Pratiquei repetidamente até me sentir confortável com o
+              conteúdo</label
+            >
+          </div>
+
+          <div class="checklist-item">
+            <input type="checkbox" id="check6" />
+            <label for="check6"
+              >Reconheço a importância da autorregulação no meu
+              aprendizado</label
+            >
+          </div>
+        </div>
+
+        <!-- Removed emoji from button -->
+        <button
+          class="btn btn-primary"
+          onclick="goToScreen('introScreen')"
+          style="margin-top: 30px"
+        >
+          Reiniciar Jornada
+        </button>
+      </div>
+    </div>
+
+    <script>
+      // Dados dos Flashcards
+      const flashcardsData = {
+        0: [
+          {
+            front: "You alright?",
+            back: "Tudo bem? (Cumprimento informal muito comum no Reino Unido)",
+          },
+          {
+            front: "Mate",
+            back: "Amigo / Cara (Gíria britânica informal)",
+          },
+          {
+            front: "Latte",
+            back: "Café expresso com bastante leite vaporizado",
+          },
+          {
+            front: "Take away",
+            back: "Para levar (Nos EUA diz-se 'To go')",
+          },
+          {
+            front: "Stay here",
+            back: "Consumir no local / Beber aqui",
+          },
+          {
+            front: "Oat milk",
+            back: "Leite de aveia (Alternativa vegetal)",
+          },
+          {
+            front: "Actually",
+            back: "Na verdade (Usado aqui para corrigir ou mudar o pedido)",
+          },
+          {
+            front: "If that's alright?",
+            back: "Se estiver tudo bem? / Pode ser? (Expressão de polidez)",
+          },
+          {
+            front: "Three, sixty",
+            back: "Três e sessenta (Preço: £3.60)",
+          },
+          {
+            front: "Take a seat",
+            back: "Sente-se / Pode sentar e aguardar",
+          },
+        ],
+        1: [
+          {
+            front: "The Tube",
+            back: "O Metrô de Londres (Nome popular e mais usado)",
+          },
+          {
+            front: "Tap my card",
+            back: "Passar/Aproximar o cartão (na catraca para pagar)",
+          },
+          {
+            front: "Barriers",
+            back: "Catracas / Portões de acesso (Onde se valida o cartão)",
+          },
+          {
+            front: "Get on",
+            back: "Entrar / Embarcar (Phrasal verb usado para ônibus e trens)",
+          },
+          {
+            front: "Get off",
+            back: "Sair / Desembarcar",
+          },
+          {
+            front: "Escalator",
+            back: "Escada rolante",
+          },
+          {
+            front: "Handrail",
+            back: "Corrimão (Neste caso, a faixa de borracha da escada rolante)",
+          },
+          {
+            front: "Heading into",
+            back: "Indo em direção a / Entrando em",
+          },
+        ],
+      };
+
+      // Estado dos flashcards
+      const cardState = {
+        0: { currentIndex: 0, flipped: false, assessments: [] },
+        1: { currentIndex: 0, flipped: false, assessments: [] },
+      };
+
+      const videoState = {
+        0: false,
+        1: false,
+      };
+
+      function unlockContent(level) {
+        if (!videoState[level]) {
+          videoState[level] = true;
+
+          document
+            .getElementById(`unlockNotice${level}`)
+            .classList.add("hidden");
+
+          document
+            .getElementById(`dialogueContent${level}`)
+            .classList.remove("content-locked");
+          document
+            .getElementById(`dialogueContent${level}`)
+            .classList.add("content-unlocked");
+          document
+            .getElementById(`flashcardsContent${level}`)
+            .classList.remove("content-locked");
+          document
+            .getElementById(`flashcardsContent${level}`)
+            .classList.add("content-unlocked");
+        }
+      }
+
+      window.addEventListener("load", function () {
+        setTimeout(() => unlockContent(0), 7000);
+        setTimeout(() => unlockContent(1), 7000);
+      });
+
+      // navegação entre telas
+      function goToScreen(screenId) {
+        document.querySelectorAll(".screen").forEach((screen) => {
+          screen.classList.remove("active");
+        });
+        document.getElementById(screenId).classList.add("active");
+
+        // atualizar barra de progresso
+        updateProgress(screenId);
+
+        // scroll topo
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function startLearning() {
+        goToScreen("level0Screen");
+      }
+
+      // atualizar barra
+      function updateProgress(screenId) {
+        const progress = {
+          introScreen: 0,
+          level0Screen: 33,
+          level1Screen: 66,
+          conclusionScreen: 100,
+        };
+        document.getElementById("progressBar").style.width =
+          progress[screenId] + "%";
+      }
+
+      // Toggle do dialogo
+      function toggleTab(tabId) {
+        const tab = document.getElementById(tabId);
+        tab.classList.toggle("active");
+      }
+
+      // virar flashcard
+      function flipCard(level) {
+        const card = document.getElementById(`flashcard${level}`);
+        const assessment = document.getElementById(`assessment${level}`);
+
+        if (!cardState[level].flipped) {
+          card.classList.add("flipped");
+          cardState[level].flipped = true;
+
+          // mostrar autoavaliação após 1 segundo
+          setTimeout(() => {
+            assessment.classList.add("active");
+          }, 600);
+        }
+      }
+
+      // autoavaliação
+      function assessCard(level, difficulty) {
+        const currentIndex = cardState[level].currentIndex;
+        const cardData = flashcardsData[level][currentIndex];
+
+        // salvar avaliação
+        cardState[level].assessments[currentIndex] = {
+          card: cardData.front,
+          difficulty: difficulty,
+          timestamp: new Date().toISOString(),
+        };
+
+        console.log(`Card "${cardData.front}" avaliado como: ${difficulty}`);
+        const assessment = document.getElementById(`assessment${level}`);
+        assessment.innerHTML = `
+                <p style="color: var(--success); font-weight: bold;">
+                    Avaliação registrada! ${
+                      difficulty === "hard"
+                        ? "Este card será revisado mais vezes."
+                        : ""
+                    }
+                </p>
+            `;
+
+        // Avançar automaticamente após 1.5 segundos
+        setTimeout(() => {
+          nextCard(level);
+        }, 1500);
+      }
+
+      // navegação de cards
+      function nextCard(level) {
+        const totalCards = flashcardsData[level].length;
+
+        if (cardState[level].currentIndex < totalCards - 1) {
+          cardState[level].currentIndex++;
+          updateCard(level);
+        }
+      }
+
+      function previousCard(level) {
+        if (cardState[level].currentIndex > 0) {
+          cardState[level].currentIndex--;
+          updateCard(level);
+        }
+      }
+
+      function updateCard(level) {
+        const currentIndex = cardState[level].currentIndex;
+        const totalCards = flashcardsData[level].length;
+        const cardData = flashcardsData[level][currentIndex];
+
+        // Atualizar conteúdo do card
+        document.getElementById(`cardFront${level}`).textContent =
+          cardData.front;
+        document.getElementById(`cardBack${level}`).textContent = cardData.back;
+
+        // reseta flip state
+        const card = document.getElementById(`flashcard${level}`);
+        card.classList.remove("flipped");
+        cardState[level].flipped = false;
+
+        // esconde avaliação
+        const assessment = document.getElementById(`assessment${level}`);
+        assessment.classList.remove("active");
+        assessment.innerHTML = `
+                <p>Como foi seu entendimento desta expressão?</p>
+                <div class="assessment-buttons">
+                    <button class="btn-easy" onclick="assessCard(${level}, 'easy')">Fácil</button>
+                    <button class="btn-medium" onclick="assessCard(${level}, 'medium')">Médio</button>
+                    <button class="btn-hard" onclick="assessCard(${level}, 'hard')">Difícil</button>
+                </div>
+            `;
+
+        // atualiza contador
+        document.getElementById(`counter${level}`).textContent = `${
+          currentIndex + 1
+        } / ${totalCards}`;
+
+        // atualiza botões
+        document.getElementById(`prevBtn${level}`).disabled =
+          currentIndex === 0;
+        document.getElementById(`nextBtn${level}`).disabled =
+          currentIndex === totalCards - 1;
+      }
+
+      // debug
+      console.log(
+        'Objeto de Aprendizagem "O Inglês Falado" carregado com sucesso!'
+      );
+      console.log(
+        "Sistema de autoavaliação ativo. Dados serão registrados no console."
+      );
+    </script>
+  </body>
+</html>
