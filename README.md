@@ -94,15 +94,3 @@ A avaliação será formativa e contínua durante a aula, baseada em:
 * **Engajamento:** Participação no uso dos flashcards do Objeto de Aprendizagem.
 * **Desempenho no Role-Play:** Avaliado através de uma rubrica simplificada (Uso correto de vocabulário alvo, Fluência e Adequação cultural/Polidez).
 
-## 6. Referências
-
-### Bibliografia Básica
-* MURPHY, Raymond. *English Grammar in Use*. 5th Ed. Cambridge University Press, 2019. (Referência canônica para estrutura).
-* OXFORD UNIVERSITY PRESS. *Oxford Advanced Learner's Dictionary*. (Para definições de termos regionais como 'Tube' e 'Cheers').
-
-### Bibliografia Complementar e Atualizada
-* RICHER, Hugh. *English for Studies in Computing and IT*. Course Book. 2019.
-* Objeto de Aprendizagem "O Inglês Falado" (Recurso Educacional Aberto desenvolvido para a disciplina).
-
-### Artigos/Web
-* CRYSTAL, David. *The Cambridge Encyclopedia of the English Language*. (Tópicos sobre variações regionais do inglês britânico).
