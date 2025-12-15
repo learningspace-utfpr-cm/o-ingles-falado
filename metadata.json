@@ -1,0 +1,146 @@
+{
+  "lom": {
+    "general": {
+      "identifier": {
+        "catalog": "URI",
+        "entry": "https://github.com/cracogabriel/o-ingles-falado"
+      },
+      "title": {
+        "lang": "pt-BR",
+        "value": "O Inglês Falado: Inglês Prático para Vivência Internacional"
+      },
+      "language": [
+        "pt-BR",
+        "en-GB"
+      ],
+      "description": {
+        "lang": "pt-BR",
+        "value": "Um objeto de aprendizagem interativo focado em vocabulário e pragmática do inglês britânico para situações cotidianas (cafeteria e transporte público). Utiliza vídeos de cenários reais e um sistema de flashcards com autoavaliação para promover a autonomia do estudante."
+      },
+      "keyword": [
+        { "lang": "pt-BR", "value": "Inglês Britânico" },
+        { "lang": "pt-BR", "value": "Viagem Internacional" },
+        { "lang": "pt-BR", "value": "Vocabulário" },
+        { "lang": "pt-BR", "value": "Metrô de Londres" },
+        { "lang": "pt-BR", "value": "Flashcards" },
+        { "lang": "pt-BR", "value": "Autoavaliação" }
+      ],
+      "coverage": {
+        "lang": "pt-BR",
+        "value": "Reino Unido (Londres contemporânea)"
+      },
+      "structure": "atomic",
+      "aggregationLevel": 2
+    },
+    "lifecycle": {
+      "version": {
+        "lang": "en",
+        "value": "1.0.0"
+      },
+      "status": "final",
+      "contribute": [
+        {
+          "role": {
+            "source": "LOMv1.0",
+            "value": "author"
+          },
+          "entity": "BEGIN:VCARD\nVERSION:3.0\nFN:Gabriel Craco\nURL:https://github.com/cracogabriel\nROLE:Author\nEND:VCARD",
+          "date": {
+            "dateTime": "2025-12-15"
+          }
+        }
+      ]
+    },
+    "technical": {
+      "format": [
+        "text/html",
+        "application/javascript",
+        "text/css"
+      ],
+      "location": "https://github.com/cracogabriel/o-ingles-falado",
+      "requirement": [
+        {
+          "type": {
+            "source": "LOMv1.0",
+            "value": "browser"
+          },
+          "name": {
+            "source": "LOMv1.0",
+            "value": "any"
+          }
+        }
+      ]
+    },
+    "educational": {
+      "interactivityType": "mixed",
+      "learningResourceType": [
+        "exercise",
+        "simulation",
+        "self assessment"
+      ],
+      "interactivityLevel": "medium",
+      "semanticDensity": "medium",
+      "intendedEndUserRole": [
+        "learner"
+      ],
+      "context": [
+        "higher education",
+        "continuing education"
+      ],
+      "typicalAgeRange": {
+        "lang": "en",
+        "value": "18+"
+      },
+      "difficulty": {
+        "source": "LOMv1.0",
+        "value": "easy"
+      },
+      "typicalLearningTime": {
+        "duration": "PT50M",
+        "description": "Estimado em 50 minutos para completar o ciclo de assistir, estudar flashcards e realizar a autoavaliação."
+      },
+      "description": {
+        "lang": "pt-BR",
+        "value": "O aluno deve assistir ao vídeo do cenário, utilizar os flashcards para testar seu conhecimento e usar a autoavaliação para decidir se avança ou revisa o conteúdo."
+      },
+      "language": "en-GB"
+    },
+    "rights": {
+      "cost": {
+        "source": "LOMv1.0",
+        "value": "no"
+      },
+      "copyrightAndOtherRestrictions": {
+        "source": "LOMv1.0",
+        "value": "yes"
+      },
+      "description": {
+        "lang": "pt-BR",
+        "value": "Modelo de Licença Híbrida: Código sob licença MIT; Conteúdo Pedagógico sob licença Creative Commons Atribuição 4.0 Internacional (CC BY 4.0)."
+      }
+    },
+    "classification": {
+      "purpose": {
+        "source": "LOMv1.0",
+        "value": "discipline"
+      },
+      "taxonPath": [
+        {
+          "source": {
+            "lang": "en",
+            "value": "LOMv1.0"
+          },
+          "taxon": [
+            {
+              "id": "EN",
+              "entry": {
+                "lang": "en",
+                "value": "English Language"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
