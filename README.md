@@ -97,3 +97,14 @@ A avaliação será formativa e contínua durante a aula, baseada em:
 * **Engajamento:** Participação no uso dos flashcards do Objeto de Aprendizagem.
 * **Desempenho no Role-Play:** Avaliado através de uma rubrica simplificada (Uso correto de vocabulário alvo, Fluência e Adequação cultural/Polidez).
 
+---- 
+
+Este projeto é um Recurso Educacional Aberto (REA).
+
+- **Código Fonte:** O software (HTML, CSS, JS) é licenciado sob a [Licença MIT](LICENSE).
+- **Conteúdo Educacional:** O material didático (textos, flashcards, roteiros) é licenciado sob a [Creative Commons Atribuição 4.0 Internacional (CC BY 4.0)](http://creativecommons.org/licenses/by/4.0/).
+
+[![CC BY 4.0](https://i.creativecommons.org/l/by/4.0/88x31.png)](http://creativecommons.org/licenses/by/4.0/)
+
+Você é livre para compartilhar e adaptar este material, desde que dê o crédito apropriado ao autor original.
+
