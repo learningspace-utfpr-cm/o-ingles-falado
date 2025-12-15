@@ -22,6 +22,9 @@ O objeto de aprendizagem tem como foco o desenvolvimento de competências cognit
 - Modelo Conceitual (https://cmapscloud.ihmc.us:443/rid=222JYNN1Y-1XL8HT3-M871PV)
 - Modelo Conceitual com forma de aplicação do objeto (https://cmapscloud.ihmc.us:443/rid=222JYXGVG-29HLZ63-M8857V)
 
+- Objeto de Aprendizagem (https://cracogabriel.github.io/o-ingles-falado/)
+
+// Outros links
 
 - Mapa conceitual (inicial) (https://cmapscloud.ihmc.us:443/rid=21XSBFHYJ-29924TS-BNQ8WY)
 
